@@ -2,9 +2,9 @@
 
 namespace AliceScript;
 
-class Program
+public class Program
 {
-    static int Main(string[] args)
+    public static int Main(string[] args)
     {
         Console.WriteLine("-- Alice Script (Experimental) --");
         Console.WriteLine("If you want to exit, type `exit` or Ctrl + C.");
@@ -26,7 +26,7 @@ class Program
         while (true)
         {
             Console.Write(">>> ");
-            string input = Console.ReadLine() ?? "";
+            string input = Console.ReadLine()?.Trim() ?? "";
 
             if (input == "exit")
                 break;
@@ -39,13 +39,13 @@ class Program
                 {
                     foreach (var variable in variables)
                     {
-                        Console.WriteLine($"[{variable.Key}, {variable.Value}] - {variable.Value.Type}");
+                        Console.WriteLine($"[{variable.Key}, {PrintParameterExpression(variable.Value)}]");
                     }
                 }
                 else
                 {
-                    string x = GetVariable(elements[0]).ToString();
-                    Console.WriteLine(x);
+                    ParameterExpression x = GetVariable(elements[0]);
+                    Console.WriteLine(PrintParameterExpression(x));
                 }
                 continue;
             }
@@ -77,5 +77,11 @@ class Program
             }
         }
         return 0;
+    }
+
+    private static string PrintParameterExpression(ParameterExpression pe)
+    {
+        string stringSymbol = (pe.Type == typeof(string)) ? "\"" : "";
+        return $"{stringSymbol}{pe}{stringSymbol}";
     }
 }
